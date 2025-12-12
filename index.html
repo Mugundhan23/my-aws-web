@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ElderCare USA — Premium Senior Home Services</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0f0b12;
+    --glass-bg: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --muted: rgba(255,255,255,0.72);
+    --white: #ffffff;
+    --card-radius:20px;
+    --accent-start:#ff5ec6; /* pink */
+    --accent-end:#7a4bff;   /* purple */
+    --accent-2:#ff9ad4;    /* soft pink */
+    --glass-glow: 0 10px 40px rgba(122,75,255,0.12);
+    --glass-glow-strong: 0 25px 60px rgba(122,75,255,0.16);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(122,75,255,0.06), transparent 8%),
+                radial-gradient(1000px 450px at 90% 90%, rgba(255,94,198,0.04), transparent 8%),
+                linear-gradient(180deg,#05030a 0%, #0b0710 100%);
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+    line-height:1.45;
+    font-size:16px;
+  }
+
+  /* ---------- Utility ---------- */
+  .container{max-width:1180px;margin:0 auto;padding:0 22px}
+  .row{display:flex;gap:24px;flex-wrap:wrap}
+  .center{display:flex;align-items:center;justify-content:center}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;left:0;right:0;top:18px;z-index:60;
+    padding:10px 0;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .nav-inner{
+    display:flex;align-items:center;gap:18px;justify-content:space-between;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.05);
+    padding:12px 18px;border-radius:16px;
+    box-shadow: var(--glass-glow);
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo {
+    width:44px;height:44px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+    display:grid;place-items:center;font-weight:700;color:white;font-size:20px;
+    box-shadow: var(--glass-glow-strong);
+  }
+  .brand h1{font-size:14px;margin:0;letter-spacing:0.3px}
+  .nav-links{display:flex;gap:14px;align-items:center}
+  .nav-links a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);transition:0.18s;}
+  .nav-links a:hover{color:var(--white);background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02))}
+
+  .cta-btn{
+    background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+    border:none;padding:10px 14px;border-radius:12px;color:white;font-weight:700;
+    box-shadow:0 8px 30px rgba(122,75,255,0.16);
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s;
+  }
+  .cta-btn:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(122,75,255,0.22)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:150px 0 80px;
+    position:relative;
+    overflow:visible;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:36px;align-items:center}
+  .hero-left h2{
+    font-size:42px;margin:0 0 14px 0;line-height:1.02;
+    background:linear-gradient(90deg,var(--accent-2),var(--accent-end));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{color:rgba(255,255,255,0.9);font-size:18px;margin-bottom:18px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{
+    background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+    border:none;color:white;padding:14px 18px;border-radius:12px;font-weight:700;
+    cursor:pointer;box-shadow:0 18px 60px rgba(122,75,255,0.12);transition:transform .18s;
+  }
+  .btn-primary:hover{transform:translateY(-6px)}
+  .btn-ghost{
+    background:transparent;border:1px solid rgba(255,255,255,0.12);padding:12px 16px;border-radius:12px;color:var(--muted);
+  }
+  .hero-note{margin-top:12px;color:rgba(255,255,255,0.7);font-size:14px}
+
+  /* glass visual card */
+  .hero-card{
+    position:relative;height:420px;border-radius:30px;padding:22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--glass-glow);
+    overflow:hidden;
+  }
+
+  /* decorative soft blob */
+  .blob{
+    position:absolute;right:-80px;top:-50px;width:360px;height:360px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,94,198,0.26), rgba(122,75,255,0.22) 40%, transparent 60%);
+    filter: blur(30px);transform:rotate(8deg);opacity:0.95;
+  }
+
+  .hero-visual-inner{
+    position:relative;height:100%;display:flex;flex-direction:column;
+    gap:12px;align-items:center;justify-content:center;
+  }
+
+  .device-mock{
+    width:320px;height:220px;border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.06);padding:16px;box-shadow:var(--glass-glow-strong);
+    display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;
+  }
+
+  .metric{
+    display:flex;gap:12px;align-items:center;
+  }
+  .metric .dot{
+    width:14px;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+    box-shadow:0 8px 30px rgba(122,75,255,0.12);
+  }
+
+  /* animated float */
+  .floaty{animation:floaty 6s ease-in-out infinite}
+  @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+  /* ---------- SERVICES ---------- */
+  section{padding:64px 0}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .section-title{font-size:22px;color:var(--white);font-weight:700}
+  .section-sub{color:var(--muted);font-size:14px}
+
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .service{
+    border-radius:18px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(6px);
+    transition:transform .26s, box-shadow .26s;
+  }
+  .service:hover{transform:translateY(-10px);box-shadow:var(--glass-glow-strong)}
+  .service h4{margin:0 0 10px 0;color:var(--white)}
+  .service p{margin:0;color:var(--muted);font-size:15px}
+  .service .action{margin-top:12px;display:flex;gap:10px;align-items:center}
+  .pill{
+    background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+    padding:8px 12px;border-radius:999px;color:white;font-weight:700;border:none;cursor:pointer;
+  }
+
+  /* icon circle */
+  .icon-circle{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));display:grid;place-items:center;border:1px solid rgba(255,255,255,0.04)}
+
+  /* ---------- ABOUT + TESTIMONIALS ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+  .about-card{
+    padding:22px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .about-card h3{margin-top:0}
+  .testimonials{
+    padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .test-slide{display:none}
+  .test-slide.active{display:block}
+  .test-item{font-size:15px;color:var(--muted)}
+  .test-meta{margin-top:12px;color:rgba(255,255,255,0.9);font-weight:700;font-size:14px}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;margin-top:18px}
+  .contact-card{padding:20px;border-radius:14px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+  .input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--white);margin-bottom:10px}
+  .submit{background:linear-gradient(90deg,var(--accent-start),var(--accent-end));padding:12px;border-radius:12px;border:none;color:white;font-weight:700;cursor:pointer}
+
+  /* floating call button */
+  .floating-call{
+    position:fixed;right:20px;bottom:28px;padding:14px;border-radius:14px;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+    box-shadow:0 20px 50px rgba(122,75,255,0.16);z-index:80;color:white;font-weight:700;display:flex;gap:10px;align-items:center;padding-right:16px;
+  }
+  .floating-call:hover{transform:translateY(-4px)}
+
+  /* footer */
+  footer{padding:36px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:40px}
+
+  /* responsive */
+  @media (max-width:1080px){
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr 380px}
+  }
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:22px;padding-bottom:12px}
+    header{left:12px;right:12px}
+    .nav-links{display:none}
+    .services-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .hero{padding-top:120px}
+  }
+
+  /* small micro animations */
+  .fade-in{opacity:0;transform:translateY(18px);animation:fadeIn .7s forwards}
+  .fade-in.delay-1{animation-delay:0.12s}
+  .fade-in.delay-2{animation-delay:0.24s}
+  .fade-in.delay-3{animation-delay:0.36s}
+  @keyframes fadeIn{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden>EC</div>
+        <div>
+          <h1 style="margin:0;font-size:26px">ElderCare USA</h1>
+          <div style="font-size:12px;color:var(--muted)">Senior Support Services</div>
+        </div>
+      </div>
+
+      <nav aria-label="primary navigation">
+        <div class="nav-links" role="navigation" aria-hidden>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="tel:+18005550199" class="cta-btn" aria-label="Call us">(800) 555-0199</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero container" aria-labelledby="hero-heading">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="fade-in delay-1">
+          <h2 id="hero-heading">Caring help at home — crafted for seniors</h2>
+          <p class="hero-sub">Trusted, background-checked professionals for plumbing, gardening, cleaning, and safe home fixes. Fast scheduling, clear pricing, compassionate service.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollTo('#services')">Book a Service</button>
+            <button class="btn-ghost" onclick="scrollTo('#contact')">Request Callback</button>
+          </div>
+          <div class="hero-note">✔ Senior-trained professionals &nbsp;&nbsp; • &nbsp;&nbsp; ✔ Nationwide coverage</div>
+        </div>
+
+        <div style="margin-top:28px" class="fade-in delay-2">
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="min-width:160px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)">
+              <div style="font-size:12px;color:var(--muted)">Average arrival</div>
+              <div style="font-size:18px;font-weight:700">Within 24-48 hrs</div>
+            </div>
+            <div style="min-width:160px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)">
+              <div style="font-size:12px;color:var(--muted)">Satisfaction</div>
+              <div style="font-size:18px;font-weight:700">4.9 / 5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card fade-in delay-3" aria-hidden>
+        <div class="blob" aria-hidden></div>
+
+        <div class="hero-visual-inner">
+          <div style="display:flex;gap:12px;width:100%;align-items:center;justify-content:space-between;padding:6px 10px;">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div class="icon-circle" aria-hidden>
+                <!-- simple heart icon -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 21s-7.2-4.35-9.07-6.07C-0.14 11.87 3.04 6.5 7.5 8.18 9.79 9.12 12 11 12 11s2.21-1.88 4.5-2.82C20.96 6.5 24.14 11.87 21.07 14.93 19.2 16.65 12 21 12 21z" fill="url(#g1)"/>
+                  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff5ec6"/><stop offset="1" stop-color="#7a4bff"/></linearGradient></defs>
+                </svg>
+              </div>
+              <div style="font-weight:700">Trusted Pros</div>
+            </div>
+            <div style="font-size:13px;color:var(--muted)">Verified • Insured</div>
+          </div>
+
+          <div class="device-mock floaty" style="margin-top:10px">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:700">Upcoming Visit</div>
+              <div style="font-size:12px;color:var(--muted)">Today • 3:00 PM</div>
+            </div>
+
+            <div style="width:100%;height:8px;border-radius:10px;background:rgba(255,255,255,0.04);margin-top:14px;overflow:hidden">
+              <div style="width:72%;height:100%;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));border-radius:10px"></div>
+            </div>
+
+            <div style="width:100%;display:flex;justify-content:space-between;margin-top:18px">
+              <div class="metric"><div class="dot"></div><div style="font-size:13px;color:var(--muted);margin-left:8px">Plumbing</div></div>
+              <div style="font-size:13px;font-weight:700">Assigned • Sam</div>
+            </div>
+
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="pill">Book Now</button>
+            <button class="btn-ghost" style="padding:10px 12px">See Plans</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="container" aria-labelledby="services-heading">
+    <div class="section-head">
+      <div>
+        <div class="section-title" id="services-heading">Services we provide</div>
+        <div class="section-sub">Reliable home support carefully tailored for seniors</div>
+      </div>
+    </div>
+
+    <div class="services-grid fade-in delay-1">
+      <div class="service">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2v7" stroke="url(#s1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>Plumbing & Safety</h4>
+        </div>
+        <p>Leaky taps, water heaters, grab bar installs, bathroom safety adjustments.</p>
+        <div class="action"><button class="pill">Book Plumbing</button></div>
+      </div>
+
+      <div class="service">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20v-7" stroke="url(#s2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>Gardening & Outdoors</h4>
+        </div>
+        <p>Lawn care, seasonal pruning, garden upkeep and light landscaping.</p>
+        <div class="action"><button class="pill">Book Gardening</button></div>
+      </div>
+
+      <div class="service">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3z" stroke="url(#s3)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h4>Cleaning & Car Care</h4>
+        </div>
+        <p>Deep home cleaning, gentle sanitizing, careful car wash by trusted pros.</p>
+        <div class="action"><button class="pill">Book Cleaning</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + TESTIMONIALS -->
+  <section class="container" id="about" aria-labelledby="about-heading">
+    <div class="about-grid fade-in delay-1">
+      <div class="about-card">
+        <h3 id="about-heading">About ElderCare USA</h3>
+        <p style="color:var(--muted)">We believe elders deserve kindness, safety, and dignity at home. Our pros are background-checked, insured, and trained to provide patient, respectful service. We coordinate with families and caregivers to deliver timely, transparent, and reliable assistance.</p>
+
+        <ul style="margin:12px 0 0 18px;color:var(--muted);line-height:1.7">
+          <li>Background-checked & insured professionals</li>
+          <li>Easy booking & reliable arrival windows</li>
+          <li>Senior-first training & compassionate care</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="testimonials">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">What families say</div>
+            <div style="display:flex;gap:8px">
+              <button aria-label="prev" onclick="prevTest()" style="border:none;background:transparent;color:var(--muted);cursor:pointer">◀</button>
+              <button aria-label="next" onclick="nextTest()" style="border:none;background:transparent;color:var(--muted);cursor:pointer">▶</button>
+            </div>
+          </div>
+
+          <div id="test1" class="test-slide active" style="margin-top:12px">
+            <div class="test-item">“They installed bathroom safety rails and were patient with my father — professional and kind.”</div>
+            <div class="test-meta">— Maria P., Tampa</div>
+          </div>
+
+          <div id="test2" class="test-slide" style="margin-top:12px">
+            <div class="test-item">“Booking was simple and they arrived exactly on time. Great team.”</div>
+            <div class="test-meta">— Robert K., Seattle</div>
+          </div>
+
+          <div id="test3" class="test-slide" style="margin-top:12px">
+            <div class="test-item">“Reliable, respectful, and excellent communication with the family.”</div>
+            <div class="test-meta">— Linda S., Miami</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container" aria-labelledby="contact-heading">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <h3 id="contact-heading">Get in touch</h3>
+        <div style="color:var(--muted)">Quick callback or schedule a visit — we’re here to help.</div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:62px;height:62px;border-radius:12px;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));display:grid;place-items:center;font-weight:700">☎</div>
+          <div>
+            <div style="font-weight:700">Call Support</div>
+            <div style="color:var(--muted)">(800) 555-0199 • Mon–Sat 8am–6pm</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted)">Office: ElderCare HQ — 120 Care St, Suite 310, Anytown, USA</div>
+      </div>
+
+      <form class="contact-card" id="contactForm" onsubmit="handleForm(event)">
+        <input class="input" id="name" placeholder="Your name" required>
+        <input class="input" id="phone" placeholder="Phone number" required>
+        <input class="input" id="email" placeholder="Email (optional)">
+        <textarea class="input" id="message" rows="5" placeholder="How can we help?"></textarea>
+        <div style="display:flex;gap:12px">
+          <button class="submit" type="submit">Request callback</button>
+          <button type="button" class="btn-ghost" onclick="quickCall()">Call Now</button>
+        </div>
+        <div id="formStatus" style="margin-top:10px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="container">
+    © <span id="year"></span> ElderCare USA — Senior Support Services • Built with care
+  </footer>
+</main>
+
+<!-- floating call -->
+<button class="floating-call" aria-label="Call us" onclick="location.href='tel:+18005550199'">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.95"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.78 19.78 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.78 19.78 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.39 2.06.78 3.02a2 2 0 0 1-.45 2.11L9.91 10.91a16 16 0 0 0 6 6l1.05-1.05a2 2 0 0 1 2.11-.45c.96.39 1.97.66 3.02.78A2 2 0 0 1 22 16.92z" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Call us</span>
+</button>
+
+<script>
+  // small helpers
+  function scrollTo(sel){
+    document.querySelector(sel).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // testimonial slider
+  const tests = ['test1','test2','test3'];
+  let tIndex = 0;
+  function showTest(i){
+    tests.forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById(tests[i]).classList.add('active');
+  }
+  function nextTest(){ tIndex = (tIndex + 1) % tests.length; showTest(tIndex) }
+  function prevTest(){ tIndex = (tIndex - 1 + tests.length) % tests.length; showTest(tIndex) }
+  setInterval(nextTest, 6000);
+
+  // contact form
+  function handleForm(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if(!name || !phone){ document.getElementById('formStatus').innerText = 'Please fill name & phone.'; return; }
+    document.getElementById('formStatus').innerText = 'Thanks — we will call you shortly!';
+    // stub: here you'd post to backend. We don't send anywhere in this demo.
+    e.target.reset();
+  }
+  function quickCall(){ location.href='tel:+18005550199' }
+
+  // small niceties
+  document.getElementById('year').innerText = new Date().getFullYear();
+
+  // reduce motion if user prefers
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced){
+    document.querySelectorAll('.floaty').forEach(n=> n.style.animation='none');
+    document.querySelectorAll('.fade-in').forEach(n=> n.style.animation='none');
+  }
+</script>
+
+</body>
+</html>
